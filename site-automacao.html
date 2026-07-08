@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fluxo. — Automação e IA para pequenas empresas</title>
+<meta name="description" content="Automações com IA que devolvem horas à tua semana. Respostas automáticas, extração de dados, relatórios e integrações para PMEs portuguesas.">
+<!--
+  ═══════════════════════════════════════════════════════
+  PERSONALIZA AQUI:
+  1. Procura "MUDAR:" neste ficheiro para encontrar
+     o nome, email, WhatsApp e preços a alterar.
+  2. Publica grátis em Netlify Drop ou GitHub Pages.
+  ═══════════════════════════════════════════════════════
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF3F2;
+    --ink:#0C2A33;
+    --ink-soft:#3D5A63;
+    --card:#FFFFFF;
+    --pulse:#17C787;
+    --pulse-dim:#D2F3E6;
+    --amber:#F4B840;
+    --line:#CDDDDA;
+    --radius:14px;
+    --display:"Bricolage Grotesque",sans-serif;
+    --body:"Public Sans",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--pulse);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ── nav ── */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .logo{font-family:var(--display);font-weight:800;font-size:1.35rem;text-decoration:none;letter-spacing:-.02em}
+  .logo .dot{color:var(--pulse)}
+  .nav-links{display:flex;gap:26px;align-items:center;font-size:.92rem;font-weight:500}
+  .nav-links a{text-decoration:none;color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:999px;font-size:.95rem;transition:transform .15s ease,background .15s ease}
+  .btn:hover{background:#123d4a;transform:translateY(-1px)}
+  .btn-green{background:var(--pulse);color:var(--ink)}
+  .btn-green:hover{background:#13b378}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+
+  /* ── hero ── */
+  header{padding:56px 0 72px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pulse);box-shadow:0 0 0 4px var(--pulse-dim)}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:20px}
+  h1 em{font-style:normal;color:var(--pulse);position:relative;white-space:nowrap}
+  .hero p{color:var(--ink-soft);font-size:1.08rem;max-width:44ch;margin-bottom:30px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);margin-top:16px}
+
+  /* ── diagrama animado (assinatura) ── */
+  .flow-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 20px 40px -30px rgba(12,42,51,.35)}
+  .flow-box .flow-title{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;margin-bottom:10px}
+  .flow-title .ok{color:var(--pulse)}
+  .flow-svg{width:100%;height:auto;display:block}
+  .node{fill:#fff;stroke:var(--line);stroke-width:1.5;rx:10}
+  .node-label{font-family:var(--mono);font-size:11.5px;fill:var(--ink);font-weight:500}
+  .node-sub{font-family:var(--mono);font-size:9px;fill:var(--ink-soft)}
+  .wire{stroke:var(--line);stroke-width:2;fill:none}
+  .pulse-dot{fill:var(--pulse)}
+  .flow-log{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;min-height:2.6em}
+  .flow-log b{color:var(--pulse);font-weight:500}
+
+  /* ── secções ── */
+  section{padding:72px 0}
+  .sec-head{max-width:60ch;margin-bottom:44px}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,3.4vw,2.4rem);letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
+  .sec-head p{color:var(--ink-soft)}
+
+  /* ── casos de uso ── */
+  .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:14px}
+  .case-tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .case h3{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:-.01em}
+  .case p{color:var(--ink-soft);font-size:.95rem}
+  .chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:.74rem}
+  .chain span{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 9px;white-space:nowrap}
+  .chain i{color:var(--pulse);font-style:normal}
+  .saved{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:.82rem;display:flex;justify-content:space-between}
+  .saved b{color:var(--pulse);font-weight:500}
+
+  /* ── preços ── */
+  #precos{background:var(--ink);border-radius:28px;color:#EAF2F0;margin:0 12px}
+  #precos h2{color:#fff}
+  #precos .sec-head p{color:#9FBBC0}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .plan{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:30px 26px;display:flex;flex-direction:column;gap:16px}
+  .plan.popular{background:#fff;color:var(--ink);border-color:#fff;position:relative;transform:translateY(-10px)}
+  .plan.popular .plan-desc,.plan.popular li{color:var(--ink-soft)}
+  .badge{position:absolute;top:-13px;left:26px;background:var(--amber);color:var(--ink);font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .plan h3{font-family:var(--display);font-weight:600;font-size:1.25rem}
+  .price{font-family:var(--display);font-weight:800;font-size:2.3rem;letter-spacing:-.02em;line-height:1}
+  .price small{font-family:var(--mono);font-size:.75rem;font-weight:400;letter-spacing:.04em;display:block;margin-top:6px;opacity:.75}
+  .plan-desc{font-size:.92rem;color:#9FBBC0}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:.92rem;color:#C6D8DA}
+  .plan li{padding-left:24px;position:relative}
+  .plan li::before{content:"✓";position:absolute;left:0;color:var(--pulse);font-weight:600}
+  .plan .btn{margin-top:auto;text-align:center}
+  .plan-note{font-family:var(--mono);font-size:.76rem;color:#9FBBC0;text-align:center;margin-top:28px}
+
+  /* ── processo ── */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{border-top:2px solid var(--ink);padding-top:18px}
+  .step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:.78rem;color:var(--pulse);display:block;margin-bottom:8px}
+  .step h3{font-family:var(--display);font-weight:600;font-size:1.1rem;margin-bottom:6px}
+  .step p{font-size:.93rem;color:var(--ink-soft)}
+
+  /* ── contacto ── */
+  #contacto .contact-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:48px 40px;text-align:center}
+  #contacto p{color:var(--ink-soft);max-width:48ch;margin:0 auto 28px}
+  .contact-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{padding:36px 0 48px;font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media(max-width:840px){
+    .hero{grid-template-columns:1fr}
+    .cases,.plans,.steps{grid-template-columns:1fr}
+    .plan.popular{transform:none}
+    section{padding:56px 0}
+    .nav-links a:not(.btn){display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .pulse-dot{display:none}
+    *{scroll-behavior:auto;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav aria-label="Principal">
+    <!-- MUDAR: nome da marca -->
+    <a class="logo" href="#">fluxo<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="#casos">Casos de uso</a>
+      <a href="#precos">Preços</a>
+      <a href="#processo">Como funciona</a>
+      <a class="btn btn-green" href="#contacto">Pedir diagnóstico grátis</a>
+    </div>
+  </nav>
+</div>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Automação · IA · Pequenas empresas</p>
+      <h1>O trabalho repetitivo faz-se <em>sozinho</em>.</h1>
+      <p>Construo automações com inteligência artificial que respondem a clientes, lançam dados, geram relatórios e ligam as tuas ferramentas — para recuperares horas todas as semanas.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-green" href="#contacto">Pedir diagnóstico grátis</a>
+        <a class="btn btn-ghost" href="#casos">Ver casos de uso</a>
+      </div>
+      <p class="hero-note">Diagnóstico de 20 min, sem compromisso · Remoto, todo o país</p>
+    </div>
+
+    <!-- assinatura: automação a correr em direto -->
+    <div class="flow-box" aria-label="Exemplo animado de uma automação">
+      <div class="flow-title"><span>cenário: novo-cliente.flow</span><span class="ok">● ativo</span></div>
+      <svg class="flow-svg" viewBox="0 0 440 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama: formulário liga a IA, que liga a CRM, email e relatório">
+        <path id="w1" class="wire" d="M118 60 C 160 60, 160 118, 196 118"/>
+        <path id="w2" class="wire" d="M118 176 C 160 176, 160 118, 196 118"/>
+        <path id="w3" class="wire" d="M300 118 C 330 118, 330 60, 352 60"/>
+        <path id="w4" class="wire" d="M300 118 C 330 118, 330 176, 352 176"/>
+        <g>
+          <rect class="node" x="18" y="36" width="100" height="48" rx="10"/>
+          <text class="node-label" x="32" y="57">Formulário</text>
+          <text class="node-sub" x="32" y="72">site / anúncio</text>
+        </g>
+        <g>
+          <rect class="node" x="18" y="152" width="100" height="48" rx="10"/>
+          <text class="node-label" x="32" y="173">WhatsApp</text>
+          <text class="node-sub" x="32" y="188">mensagens</text>
+        </g>
+        <g>
+          <rect class="node" x="196" y="94" width="104" height="48" rx="10" style="stroke:var(--pulse);stroke-width:2"/>
+          <text class="node-label" x="212" y="115">IA classifica</text>
+          <text class="node-sub" x="212" y="130">e redige resposta</text>
+        </g>
+        <g>
+          <rect class="node" x="352" y="36" width="76" height="48" rx="10"/>
+          <text class="node-label" x="364" y="57">CRM</text>
+          <text class="node-sub" x="364" y="72">lead criado</text>
+        </g>
+        <g>
+          <rect class="node" x="352" y="152" width="76" height="48" rx="10"/>
+          <text class="node-label" x="364" y="173">Email</text>
+          <text class="node-sub" x="364" y="188">resposta &lt;1 min</text>
+        </g>
+        <circle class="pulse-dot" r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+        <circle class="pulse-dot" r="4"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+        <circle class="pulse-dot" r="4"><animateMotion dur="2s" begin="0.6s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+        <circle class="pulse-dot" r="4"><animateMotion dur="2s" begin="1.6s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+      </svg>
+      <p class="flow-log" id="flowLog"><b>✓</b> lead qualificado e respondido em 42 segundos</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ── casos de uso ── -->
+  <section id="casos" class="wrap">
+    <div class="sec-head">
+      <h2>Casos de uso reais, medidos em horas</h2>
+      <p>Cada automação substitui uma tarefa que hoje é feita à mão. Estes são os quatro pedidos mais comuns.</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <span class="case-tag">Clínicas · Ginásios · Serviços</span>
+        <h3>Atendimento que nunca fecha</h3>
+        <p>Chatbot no site e WhatsApp que responde a perguntas frequentes, recolhe dados do cliente e propõe marcação — mesmo às 23h de domingo.</p>
+        <div class="chain"><span>Mensagem</span><i>→</i><span>IA responde</span><i>→</i><span>Agenda</span></div>
+        <div class="saved"><span>antes: 8 h/semana ao telefone</span><b>depois: 1 h</b></div>
+      </article>
+      <article class="case">
+        <span class="case-tag">Contabilistas · Distribuição</span>
+        <h3>Faturas lidas sozinhas</h3>
+        <p>Os PDFs que chegam por email são lidos por IA, os dados extraídos e lançados numa folha ou no teu software — sem copiar e colar.</p>
+        <div class="chain"><span>Email c/ PDF</span><i>→</i><span>IA extrai</span><i>→</i><span>Excel / ERP</span></div>
+        <div class="saved"><span>antes: 6 h/semana a lançar dados</span><b>depois: 0 h</b></div>
+      </article>
+      <article class="case">
+        <span class="case-tag">Lojas online · Gestão</span>
+        <h3>Relatório pronto à segunda-feira</h3>
+        <p>Vendas, stock e redes sociais reunidos num relatório claro que chega por email todas as semanas, gerado automaticamente.</p>
+        <div class="chain"><span>Vendas + stock</span><i>→</i><span>IA resume</span><i>→</i><span>Email semanal</span></div>
+        <div class="saved"><span>antes: 3 h/semana em Excel</span><b>depois: 0 h</b></div>
+      </article>
+      <article class="case">
+        <span class="case-tag">Restaurantes · Alojamento local</span>
+        <h3>Reservas e avaliações em piloto automático</h3>
+        <p>Confirmações e lembretes de reserva enviados sozinhos, e respostas às avaliações Google redigidas por IA para aprovares num clique.</p>
+        <div class="chain"><span>Reserva / review</span><i>→</i><span>IA redige</span><i>→</i><span>Enviado</span></div>
+        <div class="saved"><span>antes: 4 h/semana</span><b>depois: 30 min</b></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── preços ── -->
+  <section id="precos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Preços simples, por projeto</h2>
+        <p>Sem surpresas: valor fechado antes de começar. Se a automação não poupar tempo, não faz sentido — e digo-to no diagnóstico.</p>
+      </div>
+      <div class="plans">
+        <!-- MUDAR: ajusta os preços aos teus valores -->
+        <article class="plan">
+          <h3>Arranque</h3>
+          <div class="price">350€<small>projeto único · entrega em 1 semana</small></div>
+          <p class="plan-desc">Para resolver uma dor concreta e ver resultados já.</p>
+          <ul>
+            <li>1 automação (ex.: resposta automática a leads)</li>
+            <li>Ligação entre 2 ferramentas que já usas</li>
+            <li>Vídeo de formação para a tua equipa</li>
+            <li>15 dias de ajustes incluídos</li>
+          </ul>
+          <a class="btn btn-green" href="#contacto">Começar</a>
+        </article>
+        <article class="plan popular">
+          <span class="badge">Mais escolhido</span>
+          <h3>Operação</h3>
+          <div class="price">750€<small>projeto único · entrega em 2–3 semanas</small></div>
+          <p class="plan-desc">Um pequeno sistema: várias automações a trabalhar em conjunto.</p>
+          <ul>
+            <li>2 a 3 automações integradas com IA</li>
+            <li>Chatbot ou extração de documentos incluído</li>
+            <li>Relatório semanal automático</li>
+            <li>Documentação de entrega + formação</li>
+            <li>30 dias de ajustes incluídos</li>
+          </ul>
+          <a class="btn" href="#contacto">Pedir proposta</a>
+        </article>
+        <article class="plan">
+          <h3>Parceiro</h3>
+          <div class="price">desde 1.400€<small>+ manutenção 60€/mês</small></div>
+          <p class="plan-desc">O braço de automação da tua empresa, em contínuo.</p>
+          <ul>
+            <li>Sistema completo à medida do negócio</li>
+            <li>Monitorização e correções incluídas</li>
+            <li>Novas automações a preço reduzido</li>
+            <li>Suporte prioritário por WhatsApp</li>
+          </ul>
+          <a class="btn btn-green" href="#contacto">Falar comigo</a>
+        </article>
+      </div>
+      <p class="plan-note">Todos os preços com fatura · Ferramentas: Make, n8n, Zapier + APIs de IA (Claude, GPT)</p>
+    </div>
+  </section>
+
+  <!-- ── processo ── -->
+  <section id="processo" class="wrap">
+    <div class="sec-head">
+      <h2>Como funciona</h2>
+      <p>Três passos, do primeiro contacto à automação a correr.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Diagnóstico grátis</h3>
+        <p>20 minutos de conversa. Identificamos as tarefas que te comem mais tempo e digo-te o que vale a pena automatizar — e o que não vale.</p>
+      </div>
+      <div class="step">
+        <h3>Proposta fechada</h3>
+        <p>Recebes uma proposta com o que vai ser construído, o prazo e o preço final. Sem valores à hora, sem surpresas na fatura.</p>
+      </div>
+      <div class="step">
+        <h3>Entrega e formação</h3>
+        <p>A automação entra em funcionamento, a tua equipa aprende a usá-la e ficas com documentação. Ajustes incluídos no período de garantia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── contacto ── -->
+  <section id="contacto" class="wrap">
+    <div class="contact-card">
+      <h2>Quantas horas perdes por semana em tarefas repetitivas?</h2>
+      <p>Conta-me em duas linhas o que a tua empresa faz à mão todos os dias. Respondo com uma ideia concreta de automação — grátis e sem compromisso.</p>
+      <div class="contact-ctas">
+        <!-- MUDAR: substitui 3519XXXXXXXX pelo teu número (código de país + número, sem espaços) -->
+        <a class="btn btn-green" href="https://wa.me/351926674219?text=Ol%C3%A1!%20Queria%20um%20diagn%C3%B3stico%20gr%C3%A1tis%20de%20automa%C3%A7%C3%A3o.">Falar por WhatsApp</a>
+        <!-- MUDAR: substitui pelo teu email -->
+        <a class="btn btn-ghost" href="mailto:cristianovremea@gmail.com?subject=Diagn%C3%B3stico%20de%20automa%C3%A7%C3%A3o">Enviar email</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <!-- MUDAR: nome e localidade -->
+  <span>fluxo. — automação e IA para pequenas empresas · Santarém, Portugal</span>
+  <span>© 2026 · feito com poucas horas manuais</span>
+</footer>
+
+<script>
+  // Rotação de mensagens no "log" do diagrama do hero
+  (function(){
+    var logs=[
+      '<b>✓</b> lead qualificado e respondido em 42 segundos',
+      '<b>✓</b> fatura lida e lançada no Excel — 0 erros',
+      '<b>✓</b> relatório semanal enviado a 3 destinatários',
+      '<b>✓</b> 12 mensagens respondidas fora de horas esta noite'
+    ];
+    var el=document.getElementById('flowLog'),i=0;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setInterval(function(){i=(i+1)%logs.length;el.innerHTML=logs[i];},3400);
+  })();
+</script>
+
+</body>
+</html>
